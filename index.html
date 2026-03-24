@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>looly — joias em prata 925 com moissanite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #5B8FA8;
+    --nevoa: #B8D8E8;
+    --gelo: #EDF5F9;
+    --ouro: #D4AF6A;
+    --creme: #F7F2EE;
+    --texto: #2A2A2A;
+    --texto-suave: #6B6B6B;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--creme);
+    color: var(--texto);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR CUSTOMIZADO ── */
+  #cursor {
+    width: 8px; height: 8px;
+    background: var(--ouro);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  #cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--azul);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* ── FAIXA TOPO ── */
+  #banner {
+    background: var(--azul);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    font-weight: 300;
+    position: relative;
+    z-index: 100;
+  }
+  #banner span { color: var(--nevoa); }
+  #banner strong { font-weight: 400; letter-spacing: 0.08em; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(247, 242, 238, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(91, 143, 168, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: 0.35em;
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--texto-suave);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--azul); }
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--texto-suave);
+    cursor: none;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--azul);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 5.5vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--texto);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--azul);
+  }
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    max-width: 380px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--texto);
+    color: white;
+    border: none;
+    padding: 15px 36px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--azul); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    text-decoration: none;
+    border-bottom: 1px solid var(--nevoa);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--azul); border-color: var(--azul); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--gelo);
+  }
+  .hero-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gelo) 0%, var(--nevoa) 60%, var(--azul) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-placeholder::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,175,106,0.25) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-jewel-icon {
+    font-family: var(--serif);
+    font-size: 120px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: -0.05em;
+    opacity: 0;
+    animation: fadeIn 2s ease 1.2s forwards;
+    user-select: none;
+    text-align: center;
+    line-height: 1;
+  }
+  .hero-image-label {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .hero-scroll-hint::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--ouro);
+    display: block;
+  }
+
+  /* ── INTRO LINE ── */
+  .intro-line {
+    text-align: center;
+    padding: 80px 40px;
+    background: var(--creme);
+  }
+  .intro-line p {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--texto);
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+  }
+  .intro-line p.visible { animation: fadeUp 1s ease forwards; }
+
+  /* ── PRODUTOS ── */
+  #produtos {
+    padding: 80px 80px 100px;
+    background: white;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--texto);
+  }
+  .section-sub {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .produto-card {
+    position: relative;
+    cursor: none;
+  }
+  .produto-img {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 20px;
+    background: var(--gelo);
+  }
+  .produto-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .produto-card:hover .produto-img-placeholder {
+    transform: scale(1.04);
+  }
+  .prod-p1 { background: linear-gradient(160deg, #EDF5F9 0%, #B8D8E8 100%); }
+  .prod-p2 { background: linear-gradient(160deg, #F7F2EE 0%, #EDF5F9 100%); }
+  .prod-p3 { background: linear-gradient(160deg, #EDF5F9 0%, #d4c9f0 100%); }
+
+  .prod-icon {
+    font-family: var(--serif);
+    font-size: 80px;
+    font-weight: 300;
+    color: rgba(91, 143, 168, 0.35);
+    user-select: none;
+  }
+  .prod-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--ouro);
+    color: white;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+  }
+  .prod-quick {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(42,42,42,0.85);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: none;
+  }
+  .produto-card:hover .prod-quick { transform: translateY(0); }
+
+  .prod-nome {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .prod-desc {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--texto-suave);
+    font-weight: 300;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .prod-preco-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .prod-preco {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--texto);
+  }
+  .btn-comprar {
+    background: transparent;
+    border: 1px solid var(--texto);
+    color: var(--texto);
+    padding: 9px 20px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.25s;
+  }
+  .btn-comprar:hover {
+    background: var(--texto);
+    color: white;
+  }
+
+  /* ── MODAL PRODUTO ── */
+  #modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(42,42,42,0.5);
+    z-index: 200;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  #modal-overlay.open { display: flex; }
+  #modal {
+    background: var(--creme);
+    max-width: 820px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #modal-close {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-size: 22px;
+    color: var(--texto-suave);
+    cursor: none;
+    background: none;
+    border: none;
+    font-family: var(--serif);
+    z-index: 10;
+    transition: color 0.2s;
+  }
+  #modal-close:hover { color: var(--texto); }
+  #modal-img {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 100px;
+    font-weight: 300;
+    color: rgba(91, 143, 168, 0.3);
+  }
+  #modal-info {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #modal-cat {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--azul);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  #modal-nome {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  #modal-sub {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--texto-suave);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  #modal-preco {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--texto);
+    margin-bottom: 28px;
+  }
+  .modal-material {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--nevoa);
+    padding-top: 16px;
+    margin-bottom: 28px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── FRETE CALCULATOR ── */
+  .frete-section {
+    margin-bottom: 20px;
+    border: 1px solid var(--nevoa);
+    padding: 16px;
+  }
+  .frete-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .frete-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .frete-input {
+    flex: 1;
+    border: 1px solid var(--nevoa);
+    background: white;
+    padding: 10px 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .frete-input:focus { border-color: var(--azul); }
+  .frete-btn {
+    background: var(--azul);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.2s;
+  }
+  .frete-btn:hover { background: #4a7d96; }
+  #frete-resultado {
+    margin-top: 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.8;
+    display: none;
+  }
+  #frete-resultado.show { display: block; }
+
+  /* ── CUPOM ── */
+  .cupom-section {
+    margin-bottom: 20px;
+  }
+  .cupom-row {
+    display: flex;
+    gap: 8px;
+  }
+  .cupom-input {
+    flex: 1;
+    border: 1px solid var(--nevoa);
+    background: white;
+    padding: 10px 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cupom-input:focus { border-color: var(--ouro); }
+  .cupom-btn {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--texto);
+    padding: 10px 14px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .cupom-btn:hover { background: var(--texto); color: white; }
+  #cupom-msg {
+    margin-top: 8px;
+    font-size: 12px;
+    font-family: var(--sans);
+    display: none;
+  }
+  #cupom-msg.ok { color: #3B6D11; display: block; }
+  #cupom-msg.err { color: #A32D2D; display: block; }
+
+  #modal-preco-final {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--ouro);
+    display: none;
+    margin-bottom: 12px;
+  }
+
+  .btn-stripe {
+    width: 100%;
+    background: var(--texto);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-stripe::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .btn-stripe:hover::before { transform: translateX(100%); }
+  .btn-stripe:hover { background: var(--azul); }
+  .stripe-note {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--texto-suave);
+    text-align: center;
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MANIFESTO ── */
+  #manifesto {
+    padding: 120px 80px;
+    background: var(--azul);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .manifesto-text {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 300;
+    font-style: italic;
+    color: white;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+  .manifesto-text em { color: var(--nevoa); font-style: normal; }
+  .manifesto-details {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .manifesto-item {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+  }
+  .manifesto-item h4 {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--nevoa);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .manifesto-item p {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── SOBRE ── */
+  #sobre {
+    padding: 120px 80px;
+    background: var(--creme);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .sobre-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--azul);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .sobre-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+  .sobre-texto {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--texto-suave);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .sobre-img-placeholder {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, var(--nevoa) 0%, var(--azul) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 90px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    position: relative;
+  }
+  .sobre-img-placeholder::after {
+    content: 'looly';
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--texto);
+    color: white;
+    padding: 60px 80px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand-name {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+  }
+  .footer-brand-desc {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .footer-links a:hover { color: var(--nevoa); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+  .footer-social {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-social a {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--nevoa); }
+
+  /* ── ANIMAÇÕES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+  }
+  @keyframes shimmer {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+  }
+
+  /* ── TELA DE ENTRADA IMERSIVA ── */
+  #intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s;
+  }
+  #intro-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #intro-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .intro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+  }
+  .intro-logo {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    color: white;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 0.5s forwards;
+  }
+  .intro-tagline {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: rgba(184, 216, 232, 0.7);
+    text-transform: uppercase;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 1s forwards;
+  }
+  .intro-enter-btn {
+    background: transparent;
+    border: 1px solid rgba(184, 216, 232, 0.4);
+    color: rgba(255,255,255,0.8);
+    padding: 16px 56px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 1.5s forwards;
+  }
+  .intro-enter-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(184, 216, 232, 0.08);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .intro-enter-btn:hover::before { transform: scaleX(1); }
+  .intro-enter-btn:hover {
+    border-color: rgba(184, 216, 232, 0.8);
+    color: white;
+  }
+  .intro-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* ── PARTÍCULAS JEWEL ── */
+  .jewel-particle {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    animation: particleFade var(--dur) ease-in-out var(--delay) infinite;
+  }
+  @keyframes particleFade {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: var(--max-op); transform: translateY(-20px) scale(1); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── LINHA OURO DECORATIVA ── */
+  .gold-line {
+    width: 48px;
+    height: 1px;
+    background: var(--ouro);
+    margin: 0 auto 32px;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { height: 280px; }
+    .hero-scroll-hint { display: none; }
+    #produtos { padding: 60px 24px; }
+    .produtos-grid { grid-template-columns: 1fr; gap: 40px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    #manifesto { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    #sobre { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+    footer { padding: 48px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    #modal { grid-template-columns: 1fr; }
+    #modal-img { height: 280px; aspect-ratio: auto; }
+    #modal-info { padding: 32px 24px; }
+    .intro-logo { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══════════════════════════════════════
+     TELA DE ENTRADA IMERSIVA
+══════════════════════════════════════ -->
+<div id="intro-screen">
+  <canvas id="intro-canvas"></canvas>
+  <div class="intro-content">
+    <div class="intro-logo">looly</div>
+    <div class="intro-tagline">Prata 925 · Moissanite </div>
+    <button class="intro-enter-btn" onclick="enterSite()">entrar na coleção</button>
+  </div>
+  <div class="intro-hint">mova o cursor para interagir</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SITE
+══════════════════════════════════════ -->
+<div id="site-content" style="opacity:0; transition: opacity 0.8s ease;">
+
+  <!-- FAIXA TOPO -->
+  <div id="banner">
+    use o cupom <strong>RECOMEÇO</strong> e ganhe <span>15% OFF</span> na sua primeira joia
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">looly</a>
+    <ul class="nav-links">
+      <li><a href="#produtos">coleção</a></li>
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#manifesto">essência</a></li>
+      <li><a href="#contato">contato</a></li>
+    </ul>
+    <div class="nav-cart">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      shop
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">nova coleção — inverno 2025</div>
+      <h1 class="hero-title">
+        joias que<br>
+        <em>contam</em> quem<br>
+        você é
+      </h1>
+      <p class="hero-sub">
+        Prata 925 e Moissanite escolhidas cuidadosamente. Feitas para durar, para brilhar, para ser sua.
+      </p>
+      <div class="hero-ctas">
+        <a href="#produtos" class="btn-primary">ver coleção</a>
+        <a href="#sobre" class="btn-ghost">nossa história</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-placeholder">
+        <div class="hero-jewel-icon">✦</div>
+        <div class="hero-image-label">coloque sua foto aqui</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">deslise para explorar</div>
+  </section>
+
+  <!-- INTRO LINE -->
+  <div class="intro-line">
+    <p class="reveal">
+      "Joias para as novas fases da sua vida."
+    </p>
+  </div>
+
+  <!-- PRODUTOS -->
+  <section id="produtos">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-sub">coleção</div>
+        <h2 class="section-title">as joias</h2>
+      </div>
+      <p style="font-family:var(--sans); font-size:13px; color:var(--texto-suave); font-weight:300; max-width:260px; text-align:right; line-height:1.6;">
+        Prata 925 com acabamento em ródio e pedras moissanite de corte preciso.
+      </p>
+    </div>
+
+    <div class="produtos-grid">
+
+      <!-- PRODUTO 1 -->
+      <div class="produto-card reveal" onclick="openModal('brinco')">
+        <div class="produto-img">
+          <div class="produto-img-placeholder prod-p1">
+            <span class="prod-icon"><img src="https://res.cloudinary.com/dlbmfb4yp/image/upload/v1774379871/IMG_4728_jcslxp.jpg"></span>
+          </div>
+          <div class="prod-badge">novo</div>
+          <div class="prod-quick">ver detalhes</div>
+        </div>
+        <div class="prod-nome">Brincos Francisca</div>
+        <div class="prod-desc"> prata 925 · moissanite</div>
+        <div class="prod-preco-row">
+          <span class="prod-preco">R$ 300</span>
+          <button class="btn-comprar" onclick="event.stopPropagation(); openModal('brinco')">comprar</button>
+        </div>
+      </div>
+
+      <div class="produto-card reveal" onclick="openModal('colar')" style="transition-delay:0.1s">
+        <div class="produto-img">
+          <div class="produto-img-placeholder prod-p2">
+            <span class="prod-icon">◈</span>
+          </div>
+          <div class="prod-quick">ver detalhes</div>
+        </div>
+        <div class="prod-nome">Colar Laura</div>
+        <div class="prod-desc"> prata 925 · moissanite</div>
+        <div class="prod-preco-row">
+          <span class="prod-preco">R$ 380</span>
+          <button class="btn-comprar" onclick="event.stopPropagation(); openModal('colar')">comprar</button>
+        </div>
+      </div>
+
+      <div class="produto-card reveal" onclick="openModal('anel')" style="transition-delay:0.2s">
+        <div class="produto-img">
+          <div class="produto-img-placeholder prod-p3">
+            <span class="prod-icon">◇</span>
+          </div>
+          <div class="prod-quick">ver detalhes</div>
+        </div>
+        <div class="prod-nome">Anel Ruth</div>
+        <div class="prod-desc"> prata 925 · moissanite</div>
+        <div class="prod-preco-row"> 
+          <span class="prod-preco">R$ 450</span>
+          <button class="btn-comprar" onclick="event.stopPropagation(); openModal('anel')">comprar</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto">
+    <div class="manifesto-text reveal">
+      "Toda joia looly nasce de um <em>gesto consciente</em> — escolher o que você coloca no seu corpo importa."
+    </div>
+    <div class="manifesto-details">
+      <div class="manifesto-item reveal">
+        <h4>prata 925</h4>
+        <p>Liga com 92,5% de prata pura, a mesma usada pelas maiores joalherias do mundo. Durável, hipoalergênica e eternamente elegante.</p>
+      </div>
+      <div class="manifesto-item reveal" style="transition-delay:0.15s">
+        <h4>moissanite</h4>
+        <p>Pedra criada em laboratório com brilho superior ao diamante. Ética, sustentável e com certificação de qualidade.</p>
+      </div>
+      <div class="manifesto-item reveal" style="transition-delay:0.3s">
+        <h4>feito à mão</h4>
+        <p>Cada peça é finalizada manualmente. Você recebe algo único, não uma produção em série.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="sobre-img-placeholder reveal">✦</div>
+    <div>
+      <div class="sobre-eyebrow reveal">sobre a marca</div>
+      <h2 class="sobre-title reveal">a looly<br>nasceu de um<br>recomeço</h2>
+      <p class="sobre-texto reveal">
+        Cada joia que criamos carrega uma intenção. Não fazemos peças para preencher um look — fazemos para marcar um momento, celebrar quem você está se tornando.
+      </p>
+      <p class="sobre-texto reveal">
+        Trabalhamos com prata 925 e moissanite porque acreditamos que você merece o melhor, sem precisar abrir mão de nada. Beleza real, origem consciente.
+      </p>
+      <div class="gold-line" style="margin:32px 0; width:48px;"></div>
+      <p class="sobre-texto reveal" style="font-style:italic; font-family:var(--serif); font-size:16px; color:var(--texto); font-weight:300;">
+        "Use looly. Use quem você é."
+      </p>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">looly</div>
+        <p class="footer-brand-desc">
+          Joias em prata 925 com moissanite. Feitas com intenção, entregues com cuidado.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">navegação</div>
+        <ul class="footer-links">
+          <li><a href="#produtos">coleção</a></li>
+          <li><a href="#sobre">sobre</a></li>
+          <li><a href="#">política de troca</a></li>
+          <li><a href="#">cuidados com a joia</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">contato</div>
+        <ul class="footer-links">
+          <li><a href="https://instagram.com/uselooly">@uselooly</a></li>
+          <li><a href="https://wa.me/5500000000000">whatsapp</a></li>
+          <li><a href="mailto:oi@uselooly.com">oi@uselooly.com</a></li>
+          <li><a href="https://uselooly.com">uselooly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 looly · todos os direitos reservados</span>
+      <div class="footer-social">
+        <a href="#">instagram</a>
+        <a href="#">pinterest</a>
+        <a href="#">whatsapp</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /site-content -->
+
+<!-- ══════════════════════════════════════
+     MODAL PRODUTO
+══════════════════════════════════════ -->
+<div id="modal-overlay" onclick="closeModalOutside(event)">
+  <div id="modal">
+    <button id="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-img"></div>
+    <div id="modal-info">
+      <div id="modal-cat"></div>
+      <div id="modal-nome"></div>
+      <div id="modal-sub"></div>
+      <div id="modal-preco"></div>
+
+      <!-- Material -->
+      <div class="modal-material" id="modal-material"></div>
+
+      <!-- Frete -->
+      <div class="frete-section">
+        <span class="frete-label">calcular frete</span>
+        <div class="frete-input-row">
+          <input type="text" class="frete-input" id="frete-cep" placeholder="00000-000" maxlength="9"
+            oninput="mascararCEP(this)">
+          <button class="frete-btn" onclick="calcularFrete()">calcular</button>
+        </div>
+        <div id="frete-resultado"></div>
+      </div>
+
+      <!-- Cupom -->
+      <div class="cupom-section">
+        <div class="cupom-row">
+          <input type="text" class="cupom-input" id="cupom-code" placeholder="cupom de desconto">
+          <button class="cupom-btn" onclick="aplicarCupom()">aplicar</button>
+        </div>
+        <div id="cupom-msg"></div>
+      </div>
+
+      <div id="modal-preco-final"></div>
+
+      <!-- Botão Stripe -->
+      <button class="btn-stripe" id="btn-stripe-checkout" onclick="irParaStripe()">
+        finalizar compra
+      </button>
+      <div class="stripe-note">🔒 pagamento seguro via Stripe · cartão, pix, boleto</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// CURSOR CUSTOMIZADO
+// ══════════════════════════════════════
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('button, a, .produto-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform += ' scale(1.8)';
+    ring.style.transform += ' scale(1.5)';
+    ring.style.borderColor = 'var(--ouro)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.borderColor = 'var(--azul)';
+  });
+});
+
+// ══════════════════════════════════════
+// CANVAS — PARTÍCULAS CINTILANTES
+// ══════════════════════════════════════
+const canvas = document.getElementById('intro-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], mouse = {x: -999, y: -999};
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+// Símbolos de joias
+const symbols = ['✦', '◈', '◇', '✿', '◆', '⬡', '○', '·'];
+const colors = ['#B8D8E8', '#D4AF6A', '#EDF5F9', '#5B8FA8', '#ffffff'];
+
+for (let i = 0; i < 90; i++) {
+  particles.push({
+    x: Math.random() * 1200,
+    y: Math.random() * 800,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    size: Math.random() * 14 + 6,
+    sym: symbols[Math.floor(Math.random() * symbols.length)],
+    color: colors[Math.floor(Math.random() * colors.length)],
+    alpha: Math.random() * 0.5 + 0.1,
+    baseAlpha: Math.random() * 0.5 + 0.1,
+    phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * 0.02 + 0.005
+  });
+}
+
+function drawCanvas() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Fundo gradiente escuro
+  const bg = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
+  bg.addColorStop(0, '#111820');
+  bg.addColorStop(1, '#060a0d');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const t = Date.now() * 0.001;
+
+  particles.forEach(p => {
+    // Reposition para o viewport atual
+    const px = (p.x / 1200) * W;
+    const py = (p.y / 800) * H;
+
+    // Influência do mouse
+    const dx = px - mouse.x;
+    const dy = py - mouse.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const influence = Math.max(0, 1 - dist / 200);
+
+    p.alpha = p.baseAlpha + Math.sin(t * p.speed * 60 + p.phase) * 0.2 + influence * 0.5;
+    p.alpha = Math.max(0, Math.min(1, p.alpha));
+
+    const scale = 1 + influence * 0.8;
+
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.font = `${p.size * scale}px 'Cormorant Garamond', serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = influence * 20 + 4;
+    ctx.fillText(p.sym, px, py);
+    ctx.restore();
+
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < -50) p.x = 1250;
+    if (p.x > 1250) p.x = -50;
+    if (p.y < -50) p.y = 850;
+    if (p.y > 850) p.y = -50;
+  });
+
+  // Conexões sutis próximas ao mouse
+  particles.forEach(p => {
+    const px = (p.x / 1200) * W;
+    const py = (p.y / 800) * H;
+    const dx = px - mouse.x;
+    const dy = py - mouse.y;
+    const d = Math.sqrt(dx*dx + dy*dy);
+    if (d < 120 && p.alpha > 0.3) {
+      ctx.beginPath();
+      ctx.moveTo(mouse.x, mouse.y);
+      ctx.lineTo(px, py);
+      ctx.strokeStyle = `rgba(212, 175, 106, ${0.15 * (1 - d/120)})`;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+    }
+  });
+
+  if (!document.getElementById('intro-screen').classList.contains('hidden')) {
+    requestAnimationFrame(drawCanvas);
+  }
+}
+drawCanvas();
+
+// ══════════════════════════════════════
+// ENTRAR NO SITE
+// ══════════════════════════════════════
+function enterSite() {
+  const intro = document.getElementById('intro-screen');
+  const site = document.getElementById('site-content');
+  intro.classList.add('hidden');
+  setTimeout(() => {
+    site.style.opacity = '1';
+    document.body.style.cursor = 'none';
+  }, 400);
+}
+
+// ══════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+// ══════════════════════════════════════
+// DADOS DOS PRODUTOS
+// ══════════════════════════════════════
+// ⚠️ CONFIGURE AQUI: substitua 'price_XXXXX' pelos IDs reais do Stripe Dashboard
+const produtos = {
+  brinco: {
+    nome: 'brinco flor',
+    cat: 'brincos · coleção looly',
+    sub: 'Um brinco pequeno que faz grande presença. O formato de flor em prata 925 com detalhe em moissanite captura a luz de um jeito que só você vai perceber.',
+    preco: 280,
+    precoStr: 'R$ 280',
+    material: 'Prata 925 com acabamento em ródio · Moissanite VVS1 · Fecho borboleta · Hipoalergênico',
+    icon: '✿',
+    bg: 'linear-gradient(160deg, #EDF5F9, #B8D8E8)',
+    stripePrice: 'price_SUBSTITUA_PELO_ID_REAL_BRINCO'  // ← Stripe price ID
+  },
+  colar: {
+    nome: 'colar ponto de luz',
+    cat: 'colares · coleção looly',
+    sub: 'Um ponto de luz que repousa no centro do seu colo. Delicado, preciso, eterno. A corrente fina em prata 925 desaparece na pele — o que fica é o brilho.',
+    preco: 390,
+    precoStr: 'R$ 390',
+    material: 'Prata 925 com acabamento em ródio · Moissanite solitária 3mm · Corrente veneziana · 40–45cm ajustável',
+    icon: '◈',
+    bg: 'linear-gradient(160deg, #F7F2EE, #EDF5F9)',
+    stripePrice: 'price_SUBSTITUA_PELO_ID_REAL_COLAR'   // ← Stripe price ID
+  },
+  anel: {
+    nome: 'anel marquise',
+    cat: 'anéis · coleção looly',
+    sub: 'O corte marquise é pura geometria e desejo. Alongado, dramático sem ser exagerado. Em prata 925 com moissanite de corte preciso — uma joia que transforma qualquer mão.',
+    preco: 520,
+    precoStr: 'R$ 520',
+    material: 'Prata 925 com acabamento em ródio · Moissanite marquise 7×3.5mm · Aro regulável · Tamanho 14–18',
+    icon: '◇',
+    bg: 'linear-gradient(160deg, #EDF5F9, #d4c9f0)',
+    stripePrice: 'price_SUBSTITUA_PELO_ID_REAL_ANEL'    // ← Stripe price ID
+  }
+};
+
+let currentProduto = null;
+let desconto = 0;
+
+// ══════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════
+function openModal(id) {
+  const p = produtos[id];
+  currentProduto = id;
+  desconto = 0;
+
+  document.getElementById('modal-cat').textContent = p.cat;
+  document.getElementById('modal-nome').innerHTML = `<span style="font-family:var(--serif);font-size:32px;font-weight:300;line-height:1.1;display:block;margin-bottom:12px">${p.nome}</span>`;
+  document.getElementById('modal-sub').innerHTML = `<span style="font-family:var(--sans);font-size:13px;color:var(--texto-suave);font-weight:300;line-height:1.7;display:block;margin-bottom:24px">${p.sub}</span>`;
+  document.getElementById('modal-preco').innerHTML = `<span style="font-family:var(--serif);font-size:28px;font-weight:300">${p.precoStr}</span>`;
+  document.getElementById('modal-material').textContent = p.material;
+  document.getElementById('modal-img').innerHTML = `<div style="width:100%;height:100%;min-height:300px;background:${p.bg};display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:100px;color:rgba(91,143,168,0.3)">${p.icon}</div>`;
+  document.getElementById('modal-preco-final').style.display = 'none';
+  document.getElementById('cupom-code').value = '';
+  document.getElementById('cupom-msg').className = '';
+  document.getElementById('cupom-msg').textContent = '';
+  document.getElementById('frete-resultado').className = '';
+  document.getElementById('frete-resultado').textContent = '';
+  document.getElementById('frete-cep').value = '';
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target.id === 'modal-overlay') closeModal();
+}
+
+// ══════════════════════════════════════
+// CEP E FRETE
+// ══════════════════════════════════════
+function mascararCEP(input) {
+  let v = input.value.replace(/\D/g, '');
+  if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5,8);
+  input.value = v;
+}
+
+async function calcularFrete() {
+  const cep = document.getElementById('frete-cep').value.replace(/\D/g, '');
+  const res = document.getElementById('frete-resultado');
+
+  if (cep.length < 8) {
+    res.className = 'show';
+    res.textContent = 'por favor, insira um CEP válido.';
+    res.style.color = '#A32D2D';
+    return;
+  }
+
+  res.className = 'show';
+  res.style.color = 'var(--texto-suave)';
+  res.textContent = 'calculando...';
+
+  // Consulta a API gratuita ViaCEP para detectar o estado
+  try {
+    const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const data = await r.json();
+    if (data.erro) throw new Error('CEP não encontrado');
+
+    const uf = data.uf;
+    const sudeste = ['SP','RJ','MG','ES'];
+    const sul = ['PR','SC','RS'];
+    const nordeste = ['BA','SE','AL','PE','PB','RN','CE','PI','MA'];
+    const norte = ['AM','PA','AC','RO','RR','AP','TO'];
+    const centroOeste = ['GO','MT','MS','DF'];
+
+    let fretes = '';
+
+    if (sudeste.includes(uf) || sul.includes(uf)) {
+      fretes = `📦 PAC · 5–8 dias úteis · R$ 18,90<br>⚡ SEDEX · 2–3 dias úteis · R$ 29,90`;
+    } else if (centroOeste.includes(uf)) {
+      fretes = `📦 PAC · 7–10 dias úteis · R$ 22,90<br>⚡ SEDEX · 3–4 dias úteis · R$ 34,90`;
+    } else if (nordeste.includes(uf)) {
+      fretes = `📦 PAC · 10–15 dias úteis · R$ 26,90<br>⚡ SEDEX · 4–6 dias úteis · R$ 39,90`;
+    } else {
+      fretes = `📦 PAC · 12–18 dias úteis · R$ 29,90<br>⚡ SEDEX · 5–8 dias úteis · R$ 44,90`;
+    }
+
+    res.className = 'show';
+    res.style.color = 'var(--texto-suave)';
+    res.innerHTML = `<strong style="color:var(--texto);font-weight:400">${data.localidade} – ${uf}</strong><br>${fretes}`;
+
+  } catch(e) {
+    res.className = 'show';
+    res.style.color = '#A32D2D';
+    res.textContent = 'CEP não encontrado. Verifique e tente novamente.';
+  }
+}
+
+// ══════════════════════════════════════
+// CUPOM
+// ══════════════════════════════════════
+// ⚠️ IMPORTANTE: em produção, a validação de cupom deve ser feita no BACKEND
+// Para este protótipo, o cupom é validado no frontend apenas para demonstração
+const cupons = {
+  'RECOMECO': 0.15,
+  'LOOLY10': 0.10
+};
+
+function aplicarCupom() {
+  const code = document.getElementById('cupom-code').value.trim().toUpperCase();
+  const msg = document.getElementById('cupom-msg');
+  const p = produtos[currentProduto];
+
+  if (cupons[code]) {
+    desconto = cupons[code];
+    const precoFinal = p.preco * (1 - desconto);
+    msg.className = 'ok';
+    msg.textContent = `✓ cupom aplicado — ${Math.round(desconto*100)}% de desconto`;
+
+    const precoFinalEl = document.getElementById('modal-preco-final');
+    precoFinalEl.textContent = `R$ ${precoFinal.toFixed(2).replace('.', ',')}`;
+    precoFinalEl.style.display = 'block';
+  } else {
+    desconto = 0;
+    msg.className = 'err';
+    msg.textContent = 'cupom inválido ou expirado.';
+    document.getElementById('modal-preco-final').style.display = 'none';
+  }
+}
+
+// ══════════════════════════════════════
+// STRIPE CHECKOUT
+// ══════════════════════════════════════
+// ⚠️ CONFIGURAÇÃO NECESSÁRIA:
+// 1. Crie os produtos no Stripe Dashboard (dashboard.stripe.com)
+// 2. Substitua os stripePrice nos objetos de produto acima
+// 3. Substitua SUA_CHAVE_PUBLICA pela sua chave pública do Stripe (começa com pk_)
+// 4. Para desconto, crie um Coupon no Stripe Dashboard e use o mesmo código
+
+const STRIPE_PUBLIC_KEY = 'pk_test_SUBSTITUA_PELA_SUA_CHAVE_PUBLICA';
+
+function irParaStripe() {
+  const p = produtos[currentProduto];
+
+  if (!p.stripePrice.includes('price_') || p.stripePrice.includes('SUBSTITUA')) {
+    alert('⚠️ Configure o Stripe:\n\n1. Crie o produto no Stripe Dashboard\n2. Copie o price_id\n3. Substitua no código (procure stripePrice)\n4. Adicione sua chave pública (STRIPE_PUBLIC_KEY)');
+    return;
+  }
+
+  // Carrega o Stripe.js dinamicamente
+  const script = document.createElement('script');
+  script.src = 'https://js.stripe.com/v3/';
+  script.onload = () => {
+    const stripe = Stripe(STRIPE_PUBLIC_KEY);
+    const params = {
+      lineItems: [{ price: p.stripePrice, quantity: 1 }],
+      mode: 'payment',
+      successUrl: 'https://uselooly.com/obrigada?produto=' + currentProduto,
+      cancelUrl: 'https://uselooly.com',
+      locale: 'pt-BR',
+      billingAddressCollection: 'required',
+      shippingAddressCollection: { allowedCountries: ['BR'] },
+    };
+    if (desconto > 0) {
+      const code = document.getElementById('cupom-code').value.trim().toUpperCase();
+      // Passe o promotion_code do Stripe (deve existir no Dashboard)
+      // params.discounts = [{ promotionCode: 'promo_XXXXX' }];
+    }
+    stripe.redirectToCheckout(params).then(result => {
+      if (result.error) alert('Erro: ' + result.error.message);
+    });
+  };
+  document.head.appendChild(script);
+}
+
+// Fechar modal com ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
